@@ -1,0 +1,1038 @@
+/* =====================================
+   COLORES PRINCIPALES
+===================================== */
+
+:root {
+
+    --rojo: #da291c;
+    --rojo-oscuro: #a51c17;
+
+    --dorado: #d7ad57;
+    --dorado-claro: #f5dfac;
+
+    --crema: #fff8ed;
+    --blanco: #ffffff;
+
+    --texto: #3b2927;
+
+    --sombra:
+        0 12px 35px rgba(70, 20, 20, 0.15);
+
+}
+
+
+/* =====================================
+   CONFIGURACIÓN GENERAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+
+    font-family:
+        "Trebuchet MS",
+        Arial,
+        sans-serif;
+
+    color: var(--texto);
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff8ed,
+            #ffe9e5,
+            #fffaf2,
+            #fbe1dc
+        );
+
+    background-size: 400% 400%;
+
+    animation:
+        fondoAnimado 14s ease infinite;
+
+}
+
+
+/* =====================================
+   FONDO ANIMADO
+===================================== */
+
+@keyframes fondoAnimado {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+
+}
+
+.decoracion-fondo {
+
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(218, 41, 28, 0.08),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(215, 173, 87, 0.15),
+            transparent 40%
+        );
+
+}
+
+
+/* =====================================
+   CONTENEDOR PRINCIPAL
+===================================== */
+
+.contenedor {
+
+    position: relative;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px;
+
+}
+
+.pantalla {
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+}
+
+.oculto {
+    display: none !important;
+}
+
+
+/* =====================================
+   PANTALLA INICIAL
+===================================== */
+
+.inicio {
+
+    text-align: center;
+
+    gap: clamp(12px, 3vh, 25px);
+
+}
+
+.identidad {
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 3px;
+
+}
+
+.marca {
+
+    font-size: clamp(30px, 8vw, 48px);
+
+    font-weight: 900;
+
+    color: var(--rojo);
+
+    letter-spacing: -2px;
+
+}
+
+.pais {
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+
+    color: var(--rojo-oscuro);
+
+}
+
+.titulo-inicio {
+
+    max-width: 520px;
+
+    font-size: clamp(
+        20px,
+        4.5vw,
+        34px
+    );
+
+    line-height: 1.25;
+
+    color: var(--rojo-oscuro);
+
+}
+
+.subtitulo-inicio {
+
+    max-width: 400px;
+
+    font-size: clamp(
+        13px,
+        3vw,
+        17px
+    );
+
+    color: #785653;
+
+}
+
+
+/* =====================================
+   SOBRE ANIMADO
+===================================== */
+
+.sobre-contenedor {
+
+    width: 220px;
+    height: 165px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    perspective: 800px;
+
+}
+
+.sobre {
+
+    position: relative;
+
+    width: 200px;
+    height: 130px;
+
+    filter:
+        drop-shadow(
+            0 12px 15px rgba(80, 20, 20, 0.25)
+        );
+
+}
+
+.sobre-fondo {
+
+    position: absolute;
+    inset: 0;
+
+    background: #f2dba8;
+
+    border-radius: 8px;
+
+}
+
+.carta-interior {
+
+    position: absolute;
+
+    width: 80%;
+    height: 100px;
+
+    left: 10%;
+    top: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--crema);
+
+    border-radius: 6px;
+
+    font-size: 42px;
+
+    transition:
+        transform 0.8s ease;
+
+    z-index: 2;
+
+}
+
+.sobre-frente {
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            145deg,
+            #e8b65d,
+            #f8dca0
+        );
+
+    clip-path:
+        polygon(
+            0 0,
+            50% 55%,
+            100% 0,
+            100% 100%,
+            0 100%
+        );
+
+    border-radius: 8px;
+
+    z-index: 3;
+
+}
+
+.sobre-solapa {
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 75%;
+
+    background: #fbe4b5;
+
+    clip-path:
+        polygon(
+            0 0,
+            100% 0,
+            50% 100%
+        );
+
+    transform-origin: top center;
+
+    transition:
+        transform 0.8s ease;
+
+    z-index: 4;
+
+}
+
+.sello {
+
+    position: absolute;
+
+    top: 45%;
+    left: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--rojo);
+
+    color: white;
+
+    border-radius: 50%;
+
+    font-size: 23px;
+
+    z-index: 5;
+
+    transition:
+        opacity 0.3s ease;
+
+}
+
+
+/* Apertura del sobre */
+
+.sobre.abierto .sobre-solapa {
+
+    transform: rotateX(180deg);
+
+    z-index: 1;
+
+}
+
+.sobre.abierto .carta-interior {
+
+    transform: translateY(-65px);
+
+}
+
+.sobre.abierto .sello {
+
+    opacity: 0;
+
+}
+
+
+/* =====================================
+   BOTONES
+===================================== */
+
+button {
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+
+}
+
+button:focus-visible {
+
+    outline: 3px solid var(--rojo);
+
+    outline-offset: 3px;
+
+}
+
+button:disabled {
+
+    opacity: 0.4;
+
+    cursor: not-allowed;
+
+}
+
+.boton-principal {
+
+    border: none;
+
+    border-radius: 40px;
+
+    padding: 13px 25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--rojo),
+            var(--rojo-oscuro)
+        );
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    box-shadow:
+        0 6px 18px rgba(218, 41, 28, 0.25);
+
+}
+
+.boton-principal:hover:not(:disabled) {
+
+    transform: translateY(-2px);
+
+}
+
+.boton-secundario {
+
+    border: 1px solid var(--rojo);
+
+    border-radius: 40px;
+
+    padding: 12px 20px;
+
+    background: white;
+
+    color: var(--rojo);
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+}
+
+.boton-repetir {
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--rojo-oscuro);
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    padding: 8px;
+
+}
+
+
+/* =====================================
+   TARJETA DE RECONOCIMIENTO
+===================================== */
+
+.tarjeta {
+
+    width: min(100%, 580px);
+
+    max-height: 760px;
+
+    padding: clamp(
+        12px,
+        2.5vh,
+        24px
+    );
+
+    gap: clamp(
+        7px,
+        1.5vh,
+        15px
+    );
+
+    border: 2px solid var(--dorado);
+
+    border-radius: 24px;
+
+    background:
+        linear-gradient(
+            160deg,
+            #ffffff,
+            #fff8ed
+        );
+
+    box-shadow: var(--sombra);
+
+    overflow: hidden;
+
+}
+
+.tarjeta.visible {
+
+    animation:
+        aparecerTarjeta 0.7s ease both;
+
+}
+
+@keyframes aparecerTarjeta {
+
+    from {
+
+        opacity: 0;
+
+        transform: scale(0.95);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: scale(1);
+
+    }
+
+}
+
+
+/* =====================================
+   ENCABEZADO
+===================================== */
+
+.encabezado-tarjeta {
+
+    text-align: center;
+
+    width: 100%;
+
+    flex-shrink: 0;
+
+}
+
+.etiqueta {
+
+    display: inline-block;
+
+    color: var(--rojo);
+
+    font-size: 10px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 8px;
+
+}
+
+.encabezado-tarjeta h2 {
+
+    color: var(--rojo-oscuro);
+
+    font-size: clamp(
+        17px,
+        4vw,
+        27px
+    );
+
+    line-height: 1.2;
+
+}
+
+.encabezado-tarjeta p {
+
+    margin-top: 5px;
+
+    color: #795753;
+
+    font-size: clamp(
+        12px,
+        3vw,
+        15px
+    );
+
+}
+
+
+/* =====================================
+   RECONOCIMIENTO
+===================================== */
+
+.reconocimiento {
+
+    width: clamp(
+        48px,
+        9vh,
+        75px
+    );
+
+    height: clamp(
+        48px,
+        9vh,
+        75px
+    );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff1c9,
+            #e8bd62
+        );
+
+    border: 2px solid var(--dorado);
+
+    box-shadow:
+        0 5px 15px rgba(215, 173, 87, 0.2);
+
+    flex-shrink: 0;
+
+}
+
+.reconocimiento span {
+
+    font-size: clamp(
+        25px,
+        5vh,
+        42px
+    );
+
+}
+
+
+/* =====================================
+   CONTENIDO DEL MENSAJE
+===================================== */
+
+.contenido-mensaje {
+
+    width: 100%;
+
+    flex: 1 1 0;
+
+    min-height: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+}
+
+.mensaje {
+
+    display: none;
+
+    width: 100%;
+
+    max-height: 100%;
+
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+
+}
+
+.mensaje.activo {
+
+    display: block;
+
+    animation:
+        aparecerMensaje 0.5s ease both;
+
+}
+
+@keyframes aparecerMensaje {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(10px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+.mensaje h3 {
+
+    color: var(--rojo-oscuro);
+
+    font-size: clamp(
+        15px,
+        3.5vw,
+        21px
+    );
+
+    margin-bottom: 12px;
+
+}
+
+.mensaje p {
+
+    color: var(--texto);
+
+    font-size: clamp(
+        13px,
+        3vw,
+        17px
+    );
+
+    line-height: 1.55;
+
+    margin-bottom: 12px;
+
+}
+
+.mensaje .destacado {
+
+    color: var(--rojo);
+
+    font-weight: bold;
+
+    font-size: clamp(
+        15px,
+        3.5vw,
+        20px
+    );
+
+}
+
+
+/* =====================================
+   FIRMA PERSONAL
+===================================== */
+
+.firma {
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 7px;
+
+    margin-top: 18px;
+
+}
+
+.firma span {
+
+    font-size: 14px;
+
+    font-style: italic;
+
+    color: #795753;
+
+}
+
+.firma strong {
+
+    color: var(--rojo);
+
+    font-size: clamp(
+        19px,
+        4vw,
+        25px
+    );
+
+}
+
+
+/* =====================================
+   INDICADORES
+===================================== */
+
+.indicadores {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    flex-shrink: 0;
+
+}
+
+.punto {
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #e5c9c3;
+
+    transition:
+        background 0.2s ease;
+
+}
+
+.punto.activo {
+
+    background: var(--rojo);
+
+}
+
+
+/* =====================================
+   CONTROLES DE NAVEGACIÓN
+===================================== */
+
+.controles {
+
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 10px;
+
+    flex-shrink: 0;
+
+}
+
+.controles button {
+
+    min-height: 44px;
+
+}
+
+.boton-repetir {
+
+    flex-shrink: 0;
+
+}
+
+
+/* =====================================
+   PANTALLAS PEQUEÑAS
+===================================== */
+
+@media (max-width: 480px) {
+
+    .contenedor {
+
+        padding: 7px;
+
+    }
+
+    .tarjeta {
+
+        border-radius: 18px;
+
+        padding: 12px;
+
+        gap: 8px;
+
+    }
+
+    .etiqueta {
+
+        margin-bottom: 5px;
+
+    }
+
+    .mensaje h3 {
+
+        margin-bottom: 8px;
+
+    }
+
+    .mensaje p {
+
+        line-height: 1.4;
+
+        margin-bottom: 8px;
+
+    }
+
+    .firma {
+
+        margin-top: 10px;
+
+    }
+
+}
+
+
+/* =====================================
+   PANTALLAS DE POCA ALTURA
+===================================== */
+
+@media (max-height: 600px) {
+
+    .tarjeta {
+
+        padding: 8px;
+
+        gap: 5px;
+
+    }
+
+    .reconocimiento {
+
+        width: 42px;
+        height: 42px;
+
+    }
+
+    .reconocimiento span {
+
+        font-size: 25px;
+
+    }
+
+    .mensaje h3 {
+
+        margin-bottom: 6px;
+
+    }
+
+    .mensaje p {
+
+        font-size: 12px;
+
+        line-height: 1.3;
+
+        margin-bottom: 6px;
+
+    }
+
+    .firma {
+
+        margin-top: 6px;
+
+        gap: 3px;
+
+    }
+
+    .controles button {
+
+        min-height: 38px;
+
+        padding: 7px;
+
+    }
+
+    .sobre-contenedor {
+
+        height: 125px;
+
+        transform: scale(0.8);
+
+    }
+
+}
+
+
+/* =====================================
+   RESPETAR MOVIMIENTO REDUCIDO
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+}
